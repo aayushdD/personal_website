@@ -84,19 +84,19 @@
     <div class="video-grid">
 
         <!-- Video 1 -->
-        <video controls loop muted playsinline preload="metadata">
+        <video autoplay controls loop muted playsinline>
             <source src="img/demo_pick_red.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
 
         <!-- Video 2 -->
-        <video controls loop muted playsinline preload="metadata">
+        <video autoplay controls loop muted playsinline>
             <source src="img/demo_pick_green.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
 
         <!-- Video 3 -->
-        <video controls loop muted playsinline preload="metadata">
+        <video autoplay controls loop muted playsinline>
             <source src="img/demo_only_red.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
@@ -157,5 +157,14 @@
     <p>© aayushdulal.com.np</p>
 </div>
 
+<script>
+    // Start even the demos below the fold on narrow screens.
+    document.querySelectorAll('video[autoplay]').forEach(video => {
+        video.play().catch(() => {
+            // Keep manual playback available when autoplay is blocked.
+            video.controls = true;
+        });
+    });
+</script>
 </body>
 </html>
