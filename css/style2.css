@@ -194,7 +194,7 @@ body {
     background-color: var(--bg-accent);
     padding: 3rem 2rem;
     border-radius: 18px;
-    margin-top: 3rem;
+    margin-top: 2rem;
 }
 
 
@@ -202,7 +202,7 @@ body {
     content: "";
     display: block;
     width: 48px;
-    height: 3px;
+    height: 1px;
     background: var(--accent);
     margin-top: 0.4rem;
     font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -1386,4 +1386,64 @@ html {
 
 .about-icons i {
     font-size: 30px;   /* change size here */
+}
+
+.video-grid figure {
+    margin: 0;
+    text-align: center;
+}
+
+.video-grid figcaption {
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.blog-post-content figure img,
+.video-grid figure img {
+    display: block;
+    width: 85%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.blog-post-content figcaption,
+.video-grid figcaption {
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .blog-post-content figure img,
+    .video-grid figure img {
+        width: 100%;
+    }
+}
+
+.blog-post-content figure img {
+    display: block;
+    width: 75%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.blog-post-content figure.table-figure img {
+    width: 70%;
+}
+
+@media (max-width: 700px) {
+    .blog-post-content figure img,
+    .blog-post-content figure.table-figure img {
+        width: 100%;
+    }
+}
+
+.blog-post-content figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+}
+.blog-post-content figure {
+    margin-bottom: 1rem;
+}
+.blog-post-content figure img {
+    border-radius: 10px;
 }

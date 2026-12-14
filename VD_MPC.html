@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+    <title>Direct Yaw Control on Snow Using MPC and Kalman State Estimation</title>
+
+    <style>
+        /* Video grid styling */
+        .video-section {
+            margin-top: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .video-grid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 900px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navigation max-width-1 m-auto">
+    <div class="nav-left">
+        <a href="/" class="nav-profile">
+            <img src="img/face.png" alt="Profile Picture of Aayush Dulal">
+            <div class="nav-name-container">
+                <div class="nav-name">
+                    <h2>Aayush Dulal </h2>
+                </div>
+                <div class="nav-tagline">
+                    Robotics • Control • Machine Learning
+                </div>
+                <div class="about-header">
+                <h1 class="section-title">About me</h1>
+                
+            </div>
+            </div>
+        </a>
+    </div>
+<div class="nav-right">
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#featured-projects">Projects</a></li>
+        <li><a href="index.html#experience">Experiences</a></li>      
+        <li><a href="index.html#articles">Articles</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+</div>
+</nav>
+
+<div class="max-width-1 m-auto">
+    <hr>
+</div>
+
+
+<div class="video-section max-width-1 m-auto">
+    <div class="video-grid">
+        <figure>
+            <img src="assets/no_dyc.gif" alt="Snow maneuver with direct yaw control disabled">
+            <figcaption><b>No DYC</b></figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/flat-attempt.gif" alt="Snow maneuver with flatness-based direct yaw control">
+            <figcaption><b>Flatness-Based DYC</b></figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/mpc_attempt.gif" alt="Snow maneuver with model predictive direct yaw control">
+            <figcaption><b>MPC-Based DYC</b></figcaption>
+        </figure>
+    </div>
+</div>
+<div class="pdf-link-section">
+    <a href="VD_project_report.pdf" target="_blank" class="pdf-button">
+        View Full Technical Report (PDF)
+    </a>
+    </div>
+
+<!-- Project description -->
+<div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+    <h1 class="font1">
+        Direct Yaw Control on Snow Using MPC and Kalman State Estimation
+    </h1>
+
+    <div class="blogpost-meta">
+        <div class="author-info">
+            <div><span style="text-decoration: underline;">Aayush Dulal</div>
+            <div><span style="text-decoration: underline;">Vehicle Dynamics • <b>Software-in-the-Loop Evaluation</b></div>
+            <div class="about-icons">
+                    <a href="https://github.com/aayushdD/so101_Imitation_learning/tree/master" target="_blank"><i class="fab fa-github"></i></a>
+                    <b>Code</b>
+                </div>
+        </div>
+    </div>
+
+    <p class="font1">
+        Three chassis-control configurations were evaluated during aggressive lane changes on simulated snow. In Scenario 1, the vehicle was asked to accelerate from 0 to 60 mph at μ = 0.30. The GIFs show the runs with direct yaw control disabled, flatness-based direct yaw control, and model predictive control (MPC). Only MPC reached the target speed and completed the maneuver. It was then evaluated in Scenario 2 at 60–93 mph and with a Kalman filter supplying the longitudinal and lateral velocities.
+    </p>
+
+    <h3 class="font1">Only MPC passes the snow test</h3>
+    <figure class="table-figure">
+        <a href="assets/controller_comparison_table.png"><img src="assets/controller_comparison_table.png" width="50%" loading="lazy" alt="No DYC and flatness-based DYC became unstable before reaching 60 mph. Complete-state MPC completed the maneuver with approximately 2.1 degrees peak absolute sideslip."></a>
+        <figcaption>Controller comparison for Scenario 1 at μ = 0.30.</figcaption>
+    </figure>
+
+    <h3 class="font1">Control model and brake allocation</h3>
+    <p class="font1">A two-state bicycle model was derived with lateral velocity and yaw rate as the prediction states. The model coefficients were updated using the current longitudinal speed, which was held fixed over each prediction horizon. A steering-based reference yaw rate was limited as a function of road friction and speed. The MPC solved a quadratic program every 100 ms over a 1.5 s horizon. Yaw-rate tracking, sideslip suppression, and smooth yaw-moment changes were balanced while enforcing moment and command-rate limits. The ±3° predicted sideslip limit was softened through penalized slack.</p>
+    <p class="font1">Front-wheel braking was added to the differential-brake allocator alongside rear-wheel braking. The sign of the requested yaw moment selected the side of the vehicle. The front share was increased when the measured vehicle rotation exceeded the reference in the turn direction, reducing reliance on rear braking during oversteer. The rear share was increased when rotation fell short. Each wheel’s incremental brake command was capped at its own torque limit.</p>
+
+    <h2 class="font1">CASE 1: Complete-state MPC at both speeds</h2>
+    <p class="font1">The controller was evaluated against the <b>dSPACE ASM</b> plant using MATLAB/Simulink and <b>VEOS in software-in-the-loop</b> simulation. Complete-state feedback was supplied by the simulated plant, and ControlDesk traces were used to assess the actual response. Peak sideslip was about 2.1° at 0–60 mph and 3.2° at 60–93 mph. In the higher-speed test, the soft bound was exceeded by about 0.2° and sideslip returned within bounds.</p>
+    <figure>
+        <a href="assets/mpc_full_state_four_panel.png"><img src="assets/mpc_full_state_four_panel.png" width="100%" loading="lazy" alt="Complete-state MPC. Yaw-rate tracking is shown on the left and sideslip with the ±3° bounds on the right."></a>
+        <figcaption>Fig: Complete-state MPC. Yaw-rate tracking is shown on the left and sideslip with the ±3° bounds on the right.</figcaption>
+    </figure>
+
+    <h2 class="font1">CASE 2: Kalman-filter velocity feedback</h2>
+    <p class="font1">Direct feedback of longitudinal and lateral velocity was replaced with two coupled Kalman filters running at 100 Hz. Longitudinal speed was predicted by integrating longitudinal acceleration plus the body-frame coupling term v̂<sub>y</sub>r, then corrected using wheel-based speed. The lateral filter predicted lateral velocity and yaw rate with the bicycle model and corrected the prediction from measured yaw rate and lateral acceleration. Steering and the preceding allocated yaw moment were used as known inputs. Estimated longitudinal speed scheduled the MPC model, while estimated lateral velocity and measured yaw rate initialized its prediction.</p>
+    <p class="font1">Independent zero-mean Gaussian noise was injected into longitudinal acceleration, lateral acceleration, and yaw rate in the Simulink model. The configured variances were 0.05 and 0.0025 (m/s²)² for the two acceleration channels, respectively, and 4 × 10<sup>−6</sup> (rad/s)² for yaw rate. The lateral filter used measurement standard deviations of 0.05 m/s² for lateral acceleration and 0.002 rad/s for yaw rate. The longitudinal filter assumed a wheel-based speed measurement standard deviation of 0.20 m/s. Process covariances were tuned separately for the prediction uncertainty.</p>
+    <p class="font1">The yaw moment used by the estimator was reconstructed after the four brake commands had been capped. On each side, front and rear torque increments were summed and divided by that side’s dynamic rear tire radius to approximate longitudinal force. The difference of the left and right estimates was multiplied by half the track width to reconstruct the allocated yaw moment. This torque-derived estimate was delayed by one sample and fed back to the Kalman predictor for the preceding interval. It represents the allocator’s contribution to yaw moment; the total moment generated by all tire forces is a separate quantity.</p>
+    <figure>
+        <a href="assets/kf_velocity_four_panel.png"><img src="assets/kf_velocity_four_panel.png" width="100%" loading="lazy" alt="Actual and Kalman-estimated velocities for both scenarios. Lateral velocity is shown on the left and longitudinal velocity on the right."></a>
+        <figcaption>Fig: Actual and Kalman-estimated velocities for both scenarios.</figcaption>
+    </figure>
+
+    <h3 class="font1">Case 2: Yaw-rate tracking and sideslip</h3>
+    <figure>
+        <a href="assets/kf_mpc_four_panel.png"><img src="assets/kf_mpc_four_panel.png" width="100%" loading="lazy" alt="Kalman-filter MPC. Scenario 1 is on top and Scenario 2 is below. The aggressive Scenario 2 sideslip panel uses percentage of the displayed trace because the screenshot has no readable time axis."></a>
+        <figcaption>Fig: Kalman-filter MPC. Scenario 1 is on top and Scenario 2 is below. </figcaption>
+    </figure>
+    <figure class="table-figure">
+        <a href="assets/mpc_performance_table.png"><img src="assets/mpc_performance_table.png" width="100%" loading="lazy" alt="Complete-state MPC at 0 to 60 mph: 2.1 degrees and 0.051 rad/s RMS. Complete-state at 60 to 93 mph: 3.2 degrees and 0.042 rad/s. Kalman feedback at 0 to 60 mph: 2.5 degrees and 0.054 rad/s. Kalman feedback at 60 to 93 mph: 4.4 degrees and 0.045 rad/s."></a>
+        <figcaption>Fig: MPC performance across the two speed scenarios. Values are approximate and were derived from the displayed ControlDesk traces.</figcaption>
+    </figure>
+
+    <p class="font1">RMS yaw-rate errors were estimated over approximately 15–35 s, 7.3–32 s, 7–23 s, and 4.1–24 s in table order. The complete-state 60–93 mph yaw-rate screenshot briefly clips the actual trace. Each row represents its own maneuver and scoring window.</p>
+    <p class="font1">With Kalman-filter feedback, sideslip stayed within ±3° in Scenario 1. During the aggressive 60–93 mph run, the lateral-velocity estimate undershot several large excursions and actual sideslip peaked near +4.4°. The vehicle’s sideslip returned near zero after the maneuver. A matched replay with synchronized estimated and actual sideslip, MPC slack, and reconstructed yaw moment would help distinguish the effects of estimation, optimizer decisions, and brake authority.</p>
+
+    <h2 class="font1">What the project demonstrated</h2>
+    <p class="font1">The snow test showed why MPC was carried forward. The higher-speed test exposed a small sideslip constraint exceedance with complete state feedback, and the aggressive estimator test showed a larger exceedance followed by recovery. Together, the runs demonstrate the implementation and simulation evaluation of a controller, brake allocator, and sensor-based estimator. The 4.4° peak identifies a specific limit of the demonstrated response under aggressive steering.</p>
+   
+
+    <div class="article-footer">
+        <p>
+            <strong>Key Skills Demonstrated</strong>:
+            Vehicle Dynamics Modeling,
+            Model Predictive Control,
+            Kalman State Estimation,
+            Differential Brake Actuation,
+            MATLAB/Simulink and dSPACE Software-in-the-Loop Testing
+        </p>
+    </div>
+
+</div>
+
+<div class="max-width-1 m-auto">
+    <hr>
+</div>
+
+<div class="footer">
+    <p>© aayushdulal.com.np</p>
+</div>
+
+</body>
+</html>
