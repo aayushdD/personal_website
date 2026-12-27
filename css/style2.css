@@ -913,23 +913,7 @@ html {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* This aligns top and bottom */
-}
-
-.about-image {
-    display: flex;
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    flex-grow: 1; /* Allow image container to grow */
-}
-
-/* Image stays independent */
-.about-image img {
-    width: auto; /* Allow natural width */
-    max-width: 480px; /* Increased size - adjust as needed */
-    max-height: 350px; /* Maintain aspect ratio */
-    display: block;
-    margin: 0;
+    gap: 2.5rem;
 }
 
 /* Mobile fallback */
@@ -945,6 +929,7 @@ html {
 }
 
 /* ---------- Unified hover panel styling ---------- */
+.about-image,
 .about-text-panel,
 .skills-text-panel,
 .education-text-panel {
@@ -956,10 +941,9 @@ html {
     background-color: #e6eef4;   /* matches site palette */
     border-radius: 18px;
     border: 1px solid var(--border);
-    flex: 1; /* Both take equal available space */
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    margin-top: auto;
 
     transition:
         background-color 0.3s ease,
@@ -967,6 +951,7 @@ html {
         transform 0.25s ease;
 }
 
+.about-image:hover,
 .about-text-panel:hover,
 .skills-text-panel:hover,
 .education-text-panel:hover {
@@ -1053,25 +1038,70 @@ html {
     align-items: stretch;
 }
 
-/* Force both panels to fill grid cell height */
-.skills-text-panel,
-.education-text-panel {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Optional: keeps content nicely spaced if one side is shorter */
+/* Shared desktop rows keep the two columns aligned. */
 .education-text-panel p:last-child,
 .skills-text-panel ul:last-child {
     margin-bottom: 0;
 }
-/* =========================
-   Education panel vertical offset
-========================= */
-.education-text-panel {
-    margin-top: 2.5rem;   /* subtle downward shift */
+
+@media (min-width: 901px) {
+    .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-areas:
+            "about  animation"
+            "skills education";
+        align-items: stretch;
+    }
+
+    .about-left, .about-right {
+        display: contents;
+    }
+
+    .about-text-panel { grid-area: about; }
+    .skills-text-panel { grid-area: skills; }
+    .education-text-panel { grid-area: education; }
+
+    .skills-text-panel, .education-text-panel {
+        padding-block: 1.5rem;
+    }
+
+    .skills-text-panel ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .education-text-panel {
+        padding-inline: clamp(1rem, 2vw, 2rem);
+    }
+
+    .education-text-panel p {
+        line-height: 1.45;
+        margin-bottom: 0.75rem;
+        text-align: left;
+    }
+
+    /* Let About set the row height and fit the full animation inside it. */
+    .about-right .about-image {
+        grid-area: animation;
+        min-height: 16rem;
+        padding: 0;
+    }
+
+    .about-right .about-image picture {
+        position: absolute;
+        inset: 0.5rem;
+        margin: auto;
+        width: auto;
+    }
+
+    .about-image picture img {
+        height: 100%;
+        object-fit: contain;
+    }
 }
+
 /* =========================================================
    FORCE RIGHT IMAGE (VENN) TO ACTUALLY SCALE
    Drop-in override – MUST be at end of CSS
@@ -1446,7 +1476,7 @@ html {
 }
 .blog-post-content figure img {
     border-radius: 10px;
-
+}
 
 /* Controller GIFs */
 .video-section {
@@ -1515,4 +1545,23 @@ html {
     .blog-post-content figure.table-figure img {
         width: 100%;
     }
+}
+
+.about-image {
+    flex: 1 1 auto;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+    overflow: hidden;
+}
+
+.about-image picture {
+    width: 100%;
+    max-width: 480px;
+}
+
+.about-image img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
