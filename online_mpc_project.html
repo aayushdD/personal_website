@@ -9,31 +9,6 @@
     <link rel="stylesheet" href="css/mobile.css">
     <title>MPC Based Drone Path Optimization and Obstacle Avoidance</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -71,15 +46,20 @@
 </div>
 
 
-<!-- Demo videos section -->
 <div class="video-section max-width-1 m-auto">
     <div class="video-grid">
-        <!-- Video 1 -->
-   <img src="img/lakes_cop.png" alt="article">
-
-        <!-- Video 3 -->
-        <img src="img/mpc_2d_traj.png" alt="article">
-        <img src="img/mpc_3d_traj.png" alt="article">
+        <figure>
+            <a href="img/lakes_cop.png" class="media-frame"><img src="img/lakes_cop.png" alt="Obstacle map"></a>
+            <figcaption>Obstacle map</figcaption>
+        </figure>
+        <figure>
+            <a href="img/mpc_2d_traj.png" class="media-frame"><img src="img/mpc_2d_traj.png" alt="2D flight path"></a>
+            <figcaption>2D flight path</figcaption>
+        </figure>
+        <figure>
+            <a href="img/mpc_3d_traj.png" class="media-frame"><img src="img/mpc_3d_traj.png" alt="3D flight path"></a>
+            <figcaption>3D flight path</figcaption>
+        </figure>
     </div>
 </div>
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="An electric bus charging below the mountains">
+ <rect width="480" height="320" rx="26" fill="#e8eff4"/>
+ <circle cx="343" cy="84" r="40" fill="#eac4bc"/>
+ <path fill="#bccfdd" d="M0 150 83 76l32 30 69-70 117 111 44-32 53 37 42-25 40 23v91H0Z"/>
+ <path fill="#fff" d="m130 91 54-55 54 52-40-21-13 14-17-11Z"/>
+ <path fill="#85a5b7" d="M0 163q106-72 234-19t246 3v86H0Z"/>
+ <path fill="#d3dfe8" d="M0 214h480v72H0z"/>
+ <ellipse cx="239" cy="251" rx="207" ry="10" fill="#192d42" opacity=".13"/>
+ <g stroke="#192d42" stroke-width="5" stroke-linejoin="round">
+  <path d="M53 226v-96q0-17 18-17h211q16 0 21 19l14 49v45q0 8-9 8H63q-10 0-10-8Z" fill="#f5f8fa"/>
+  <path fill="#285d83" d="M67 130h184v51H67zm200 0h35l14 51h-49Z"/>
+  <path d="M114 130v51m45-51v51m45-51v51" stroke="#f5f8fa"/>
+  <path stroke="#963d4d" stroke-width="10" d="M56 201h258"/>
+  <path d="M53 220h263"/>
+  <g fill="#192d42"><circle cx="103" cy="231" r="20"/><circle cx="264" cy="231" r="20"/></g>
+  <g fill="#e8eff4"><circle cx="103" cy="231" r="11"/><circle cx="264" cy="231" r="11"/></g>
+  <rect x="367" y="114" width="62" height="133" rx="9" fill="#963d4d"/>
+  <path d="M367 141q-19 0-19 22v49q0 17-16 15t-15-15" fill="none"/>
+  <path d="M359 249h79" stroke-width="8"/>
+ </g>
+ <path fill="white" d="m406 136-28 43h17l-7 32 30-45h-18Z"/>
+</svg>

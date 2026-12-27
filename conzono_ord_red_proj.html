@@ -9,42 +9,6 @@
     <link rel="stylesheet" href="css/mobile.css">
     <title>Exact Complexity Reduction of Constrained Zonotopes for Reachability and Control</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Page-specific: center single video only */
-.video-grid.single-video {
-    grid-template-columns: 1fr;   /* collapse grid */
-    justify-items: center;        /* center content */
-}
-
-.video-grid.single-video video {
-    width: 50%; 
-    height: 110%                  /* control video width */
-}
-
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -86,7 +50,7 @@
 <div class="video-section max-width-1 m-auto">
     <div class="video-grid single-video">
         <!-- Video 1 -->
-<img src="img/conzon_ord_red.png" alt="article">
+<a class="single-figure" href="img/conzon_ord_red.png"><img src="img/conzon_ord_red.png" alt="Constrained zonotope order reduction"></a>
     </div>
 </div>
 
@@ -99,7 +63,7 @@
 
 <div class="blogpost-meta">
     <div class="author-info">
-        <div><span style="text-decoration: underline;">Aayush Dulal</div>
+        <div><span style="text-decoration: underline;">Aayush Dulal</span></div>
         <div><span style="text-decoration: underline;">Set-Based Control • Reachability Analysis • Optimization</div>
     </div>
 </div>
@@ -132,45 +96,13 @@
     The proposed algorithm exploits structural properties of constrained zonotopes to eliminate obvious redundancies early, before invoking expensive optimization-based checks. By reordering the reduction process, the algorithm minimizes the number of feasibility problems that must be solved while still guaranteeing exactness of the resulting set representation.
 </p>
 
-<h3 class="font1">
-    Pseudocode
-</h3>
-
-<pre class="font1" style="background:#f7f9fb; padding:1rem; border-radius:8px; overflow-x:auto;">
-Input:
-    Constrained zonotope Z = { c + Gξ | Aξ = b,  ||ξ||∞ ≤ 1 }
-
-Output:
-    Reduced constrained zonotope Z_reduced with identical geometry
-
-Algorithm:
-    Initialize:
-        Active factor set F ← {1, 2, ..., p}
-        Constraint set C ← equality constraints Aξ = b
-
-    Step 1: Pre-refinement
-        For each factor ξ_i in F:
-            Compute conservative bounds [l_i, u_i] using equality constraints only
-            If [l_i, u_i] ⊂ (-1, 1):
-                Substitute ξ_i using Aξ = b
-                Remove ξ_i from F
-                Update generator matrix G and constraints C
-
-    Step 2: Feasibility-based verification
-        For each remaining factor ξ_j in F:
-            Solve feasibility problem:
-                maximize ξ_j subject to Aξ = b, ||ξ||∞ ≤ 1
-            If infeasible or max ξ_j < 1:
-                Mark ξ_j as redundant
-                Substitute ξ_j and update G, C
-
-    Step 3: Final consistency check
-        Remove zero generators and dependent constraints
-        Re-index remaining factors
-
-Return:
-    Z_reduced = { c + G_reduced ξ | A_reduced ξ = b_reduced, ||ξ||∞ ≤ 1 }
-</pre>
+<figure class="algorithm-figure">
+    <a href="assets/hybrid-reduction.png">
+        <img src="assets/hybrid-reduction.png" width="2001" height="1845" loading="lazy"
+             alt="Algorithm 3. Refine factor bounds, verify remaining factors by optimization, then remove zero generators and dependent constraints.">
+    </a>
+    <figcaption><a href="assets/hybrid-reduction.png">View full size</a> · <a href="assets/hybrid-reduction.tex" download>Download LaTeX source</a></figcaption>
+</figure>
 
 <p class="font1">
     Numerical evaluations demonstrate that the proposed hybrid algorithm consistently achieves the lowest-order exact representations while significantly reducing computation time compared to existing approaches. In applications such as neural network reachability, maximal invariant set computation, and robust model predictive control, the algorithm enables exact set propagation at scales that were previously computationally prohibitive.

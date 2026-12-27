@@ -9,31 +9,6 @@
     <link rel="stylesheet" href="css/mobile.css">
     <title>Drone Customization for Autonomous Seed Bombarding</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -71,17 +46,20 @@
 </div>
 
 
-<!-- Demo videos section -->
 <div class="video-section max-width-1 m-auto">
-    <div class="video-grid">
-        <!-- Video 1 -->
-   <img src="img/hopper_assem.jpg" alt="article">
-
-        <!-- Video 2 -->
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/839WjVyNHCk?si=zQD-HyDF7zELOzw9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-        <!-- Video 3 -->
-        <img src="img/assem_drone.png" alt="article">
+    <div class="video-grid hardware">
+        <figure>
+            <a href="img/hopper_assem.jpg" class="media-frame"><img src="img/hopper_assem.jpg" alt="Seed hopper assembly"></a>
+            <figcaption>Seed hopper assembly</figcaption>
+        </figure>
+        <figure>
+            <div class="media-frame"><iframe id="drone-demo" loading="eager" width="560" height="315" src="https://www.youtube.com/embed/839WjVyNHCk?start=135&amp;enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" title="Seed bombing drone demonstration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <figcaption>Flight demonstration</figcaption>
+        </figure>
+        <figure>
+            <a href="img/assem_drone.png" class="media-frame"><img src="img/assem_drone.png" alt="Drone assembly"></a>
+            <figcaption>Drone assembly</figcaption>
+        </figure>
     </div>
 </div>
 
@@ -133,5 +111,25 @@
     <p>© aayushdulal.com.np</p>
 </div>
 
+<script>
+    // Use the same start time for the first play and every replay.
+    function onYouTubeIframeAPIReady() {
+        const frame = document.getElementById('drone-demo');
+        const source = new URL(frame.src);
+        const startSeconds = Number(source.searchParams.get('start'));
+
+        new YT.Player(frame, {
+            events: {
+                onStateChange(event) {
+                    if (event.data === YT.PlayerState.ENDED) {
+                        event.target.seekTo(startSeconds, true);
+                        event.target.playVideo();
+                    }
+                }
+            }
+        });
+    }
+</script>
+<script async src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

@@ -11,33 +11,8 @@
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 />
-    <title>Imitation Initialized Reinforcement Learning for Robotic Manipulation</title>
+    <title>MPC-Based Moving Obstacle Avoidance with Prediction Uncertainty</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -76,17 +51,17 @@
 </div>
 
 
-<!-- Demo videos section -->
 <div class="video-section max-width-1 m-auto">
-
-        <!-- Video 1 -->
-    <div class="video-section max-width-1 m-auto">
-
-    <img class="gif-img" src="img/two_obstacle_circular_mpc2.gif" alt="article">
-
-    <img class="gif-img2" src="img/mpc_animation2.gif" alt="article">
-
-</div>
+    <div class="video-grid paired">
+        <figure>
+            <a href="img/two_obstacle_circular_mpc2.gif" class="media-frame"><img src="img/two_obstacle_circular_mpc2.gif" alt="Circular track"></a>
+            <figcaption>Circular track</figcaption>
+        </figure>
+        <figure>
+            <a href="img/mpc_animation2.gif" class="media-frame"><img src="img/mpc_animation2.gif" alt="Moving obstacle avoidance"></a>
+            <figcaption>Moving obstacle avoidance</figcaption>
+        </figure>
+    </div>
 </div>
 
 <div class="pdf-link-section">

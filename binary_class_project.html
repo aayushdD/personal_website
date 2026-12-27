@@ -9,42 +9,6 @@
     <link rel="stylesheet" href="css/mobile.css">
     <title>Real-Time Binary Classification Using Classical Vision and Deep Learning</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Page-specific: center single video only */
-.video-grid.single-video {
-    grid-template-columns: 1fr;   /* collapse grid */
-    justify-items: center;        /* center content */
-}
-
-.video-grid.single-video video {
-    width: 50%; 
-    height: 110%                  /* control video width */
-}
-
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -89,7 +53,7 @@
 
 
         <!-- Video 1 -->
-        <video controls loop muted playsinline preload="metadata">
+        <video autoplay controls loop muted playsinline preload="auto">
             <source src="img/binary_classify.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>

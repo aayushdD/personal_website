@@ -9,42 +9,6 @@
     <link rel="stylesheet" href="css/mobile.css">
     <title>Flood Early Warning System Using IoT, LoRa, and Machine Learning</title>
 
-    <style>
-        /* Video grid styling */
-        .video-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-
-        .video-grid video {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-
-        @media (max-width: 900px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Page-specific: center single video only */
-.video-grid.single-video {
-    grid-template-columns: 1fr;   /* collapse grid */
-    justify-items: center;        /* center content */
-}
-
-.video-grid.single-video video {
-    width: 50%; 
-    height: 110%                  /* control video width */
-}
-
-    </style>
     <script defer src="menu.js"></script>
 </head>
 
@@ -82,15 +46,6 @@
 </div>
 
 
-<!-- Demo videos section -->
-<div class="video-section max-width-1 m-auto">
-    <div class="video-grid single-video">
-        <!-- Video 1 -->
-<img src="img/transmitter.jpg" alt="article">
-    </div>
-</div>
-
-
 <!-- Project description -->
 <div class="m-auto blog-post-content max-width-2 m-auto my-2">
 
@@ -101,7 +56,7 @@
 <div class="blogpost-meta">
     <div class="author-info">
         <div><B>Lead Machine Learning Engineer:</B> Aayush Dulal</div>
-        <div><span style="text-decoration: underline;">Robotics Systems • IoT • Machine Learning • Disaster Risk Reduction</div>
+        <div><span style="text-decoration: underline;">Robotics Systems • IoT • Machine Learning • Disaster Risk Reduction</span></div>
     </div>
 </div>
 
@@ -109,8 +64,18 @@
     This work presents the design, deployment, and field validation of an Artificial Intelligence based Flood Early Warning System developed for the Terai region of Nepal, with a focus on the Kamala River basin in Siraha district. The system addresses the limitations of traditional flood warning mechanisms by integrating real-time sensing, long-range wireless communication, and machine learning based prediction to provide actionable early warnings to vulnerable communities.
 </p>
 
+<figure class="transmitter-photo">
+    <a href="img/transmitter.jpg">
+        <img src="img/transmitter.jpg" width="230" height="307" alt="Transmitter station for the flood early warning system">
+    </a>
+    <figcaption>Flood monitoring transmitter at Bhokaraha, Nepal.</figcaption>
+</figure>
+
 <p class="font1">
     From a systems and robotics perspective, the project is structured as a distributed cyber-physical system composed of sensor nodes, communication repeaters, a central processing unit, and human-facing alert interfaces. The deployment consists of a transmitter station at Bhokaraha, two intermediate repeater stations, and a receiver station at Basbitta, collectively covering a line-of-sight distance exceeding 16 kilometers using LoRa wireless communication. This architecture enables reliable data transmission in geographically challenging and infrastructure-limited environments.
+</p>
+
+<p class="font1">
     Each transmitter station is equipped with a microcontroller-based embedded system responsible for data acquisition, local processing, and communication. Sensors include an ultrasonic water-level sensor, a rain gauge, and temperature-humidity sensors, enabling continuous environmental monitoring. The system is designed for autonomous operation using solar power and battery backups, ensuring uninterrupted functionality during adverse weather and power outages.
 </p>
 

@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,algorithm,algpseudocode,xcolor}
+\usepackage[paperwidth=15.4cm,paperheight=14.2cm,margin=6mm]{geometry}
+\pagestyle{empty}
+\definecolor{navy}{HTML}{192D42}
+\definecolor{berry}{HTML}{963D4D}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\alglinenumber[1]{\scriptsize\color{gray}#1}
+\newcommand{\phase}[2]{\Statex\smallskip\textcolor{berry}{\textbf{#1.\enspace #2}}\smallskip}
+\begin{document}
+\color{navy}
+\setcounter{algorithm}{2}
+\begin{algorithm}[H]
+\caption{Hybrid pre-refinement and feasibility-based reduction}
+\begin{algorithmic}[1]
+\Require Constrained zonotope $Z=\{c+G\xi \mid A\xi=b,\ \lVert\xi\rVert_\infty\leq 1\}$.
+\Ensure Reduced representation $Z_{\mathrm{red}}$ with the same geometry.
+\State $\mathcal F\gets\{1,\ldots,p\}$,\quad $\mathcal C\gets\{A\xi=b\}$
+\phase{1}{Pre-refinement}
+\For{each factor $i\in\mathcal F$}
+    \State Compute conservative bounds $[\ell_i,u_i]$ using the equalities in $\mathcal C$.
+    \If{$[\ell_i,u_i]\subset(-1,1)$}
+        \State Substitute $\xi_i$ using $A\xi=b$.
+        \State $\mathcal F\gets\mathcal F\setminus\{i\}$ and update $G$ and $\mathcal C$.
+    \EndIf
+\EndFor
+\phase{2}{Feasibility-based verification}
+\For{each remaining factor $j\in\mathcal F$}
+    \State Solve $\displaystyle v_j=\max_{\xi}\{\xi_j\mid A\xi=b,\ \lVert\xi\rVert_\infty\leq 1\}$.
+    \If{the problem is infeasible \textbf{or} $v_j<1$}
+        \State Mark $\xi_j$ as redundant.
+        \State Substitute $\xi_j$ and update $G$ and $\mathcal C$.
+    \EndIf
+\EndFor
+\phase{3}{Final consistency check}
+\State Remove zero generators and dependent constraints.
+\State Reindex the remaining factors.
+\State \Return $Z_{\mathrm{red}}=\{c+G_{\mathrm{red}}\xi\mid A_{\mathrm{red}}\xi=b_{\mathrm{red}},\ \lVert\xi\rVert_\infty\leq 1\}$.
+\end{algorithmic}
+\end{algorithm}
+\end{document}
+

@@ -1,10 +1,47 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@500&display=swap");
-:root { 
-  --main-bg-color: #bd6418;
-  --font1: "Baloo Bhaina 2", cursive;
-  --font2: "Roboto", sans-serif;
+/* Shared portfolio theme */
+:root {
+  --bg-main: #ECEBE7;
+  --bg-accent: #F3F2EE;
+  --bg-card: #F9F8F5;
+  --bg-hover: #FFFFFF;
+  --text-primary: #363A3E;
+  --text-secondary: var(--text-primary);
+  --text-muted: #636763;
+  --heading: #25282B;
+  --nav-text: var(--heading);
+  --accent: #8B3044;
+  --accent-hover: #722D3C;
+  --link: #285D63;
+  --border: #DAD9D3;
+  --shadow: rgba(37, 40, 43, 0.09);
+  --panel-shadow: 0 8px 24px var(--shadow);
+  --radius: 16px;
+  --motion: 250ms ease;
+  --panel-transition: background-color var(--motion), box-shadow var(--motion), transform var(--motion);
+  --font1: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font2: var(--font1);
 }
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font1);
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--heading); }
+a {
+  color: var(--link);
+  text-underline-offset: 0.16em;
+  transition: color var(--motion);
+}
+a:hover { color: var(--accent); }
+.navigation { background-color: var(--bg-accent); }
+.home-article-content > div, figcaption, .author-info div { color: var(--text-muted); }
+.home-article-content a:hover h3 { color: var(--accent); }
+.home-article-content h3 { transition: color var(--motion); }
+.home-article:hover, .more-post:hover { box-shadow: var(--panel-shadow); }
+.footer a:hover { color: var(--accent-hover); }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
 
 .center{
   text-align: center
@@ -42,24 +79,27 @@
 .btn {
   padding: 0px 20px;
   padding-top: 3px;
-  border: 2px solid black;
+  border: 1px solid var(--accent);
   border-radius: 6px;
   font-family: var(--font1);
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  background: var(--accent);
+  color: white;
+  transition: background-color var(--motion), border-color var(--motion);
 }
 
 .btn:hover {
   color: white;
-  background: var(--main-bg-color);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .form-input {
   padding: 0px 5px;
   padding-top: 3px;
   font-size: 16px;
-  border: 2px solid black;
+  border: 1px solid var(--text-muted);
   border-radius: 4px;
   margin: 0 13px;
   font-family: var(--font1);
@@ -71,6 +111,7 @@
   margin: 7px 0;
   font-size: 18px;
   font-family: var(--font1);
-  border: 2px solid var(--main-bg-color);
-    border-radius: 5px;
+  border: 1px solid var(--text-muted);
+  border-radius: 5px;
 }
+.form-input, .form-box input, textarea { color: var(--text-primary); background: var(--bg-hover); }
