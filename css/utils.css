@@ -1,19 +1,20 @@
 /* Shared portfolio theme */
 :root {
-  --bg-main: #ECEBE7;
-  --bg-accent: #F3F2EE;
-  --bg-card: #F9F8F5;
+  --bg-main: #DFEBEE;
+  --bg-accent: #E8F2F3;
+  --bg-card: #F3F9FA;
   --bg-hover: #FFFFFF;
-  --text-primary: #363A3E;
+  --text-primary: #293E46;
   --text-secondary: var(--text-primary);
-  --text-muted: #636763;
-  --heading: #25282B;
+  --text-muted: #506970;
+  --heading: #123D46;
   --nav-text: var(--heading);
-  --accent: #8B3044;
-  --accent-hover: #722D3C;
-  --link: #285D63;
-  --border: #DAD9D3;
-  --shadow: rgba(37, 40, 43, 0.09);
+  --accent: #B94E24;
+  --accent-hover: #953B18;
+  --link: #006E78;
+  --tech-label: #38676D;
+  --border: #BDD4D8;
+  --shadow: rgba(18, 61, 70, 0.09);
   --panel-shadow: 0 8px 24px var(--shadow);
   --radius: 16px;
   --motion: 250ms ease;
@@ -35,8 +36,26 @@ a {
   transition: color var(--motion);
 }
 a:hover { color: var(--accent); }
-.navigation { background-color: var(--bg-accent); }
-.home-article-content > div, figcaption, .author-info div { color: var(--text-muted); }
+.navigation {
+  background-color: var(--bg-accent);
+  /* Slightly deeper orange for small text on the tinted header. */
+  --accent: #B44A21;
+}
+figcaption, .author-info div { color: var(--text-muted); }
+.home-article-content > div, .blogpost-meta .author-info > div:nth-child(2) {
+  color: var(--tech-label);
+}
+.social svg {
+  color: var(--link);
+  fill: currentColor;
+  transition: color var(--motion), background-color var(--motion);
+}
+.social svg:hover { color: var(--accent); }
+/* The LinkedIn glyph has a white path on an inline black background. */
+.social svg[fill="none"] {
+  fill: none;
+  background-color: currentColor !important;
+}
 .home-article-content a:hover h3 { color: var(--accent); }
 .home-article-content h3 { transition: color var(--motion); }
 .home-article:hover, .more-post:hover { box-shadow: var(--panel-shadow); }

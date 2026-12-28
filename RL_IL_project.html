@@ -11,9 +11,56 @@
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 />
-    <title>Imitation Initialized Reinforcement Learning for Robotic Manipulation</title>
+    <title>Teaching the SO-101 to Pick and Place with SmolVLA and Residual SAC | Aayush Dulal</title>
 
     <script defer src="menu.js"></script>
+    <style>
+        #so101-gallery { padding: 0; margin-block: 1.25rem; }
+        #so101-gallery .clips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.4fr 1.4fr;;
+            gap: 8px;
+            align-items: stretch;
+        }
+        #so101-gallery video {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            aspect-ratio: 9 / 16;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 6px;
+            box-shadow: none;
+            overflow: hidden;
+            object-fit: cover;
+        }
+        #so101-gallery video.simulation {
+            aspect-ratio: auto;
+            height: 100%;
+            min-height: 0;
+            contain: size;
+            object-fit: contain;
+            background: #000;
+        }
+        #so101-gallery figcaption { margin-top: .65rem; font-size: .92rem; line-height: 1.5; }
+        #so101 h1 { line-height: 1.2; text-wrap: balance; }
+        #so101 h2 { font-size: 1.4rem; line-height: 1.3; margin: 1.6em 0 .5em; }
+        #so101 p { line-height: 1.7; margin: 0 0 1em; }
+        #so101 .control-law { text-align: center; padding: .7em; background: #748da01a; border-radius: 6px; }
+        #so101 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        #so101 caption { font-weight: bold; text-align: left; margin-bottom: .5em; }
+        #so101 th, #so101 td { padding: .6em .35em; text-align: center; border-bottom: 1px solid #89949c66; }
+        #so101 th:first-child { text-align: left; }
+        #so101 tfoot, #so101 thead { background: #748da01a; font-weight: bold; }
+        #so101 table + p { margin-top: 1em; }
+        @media (max-width: 850px) {
+            #so101-gallery { overflow-x: auto; }
+            #so101-gallery .clips { min-width: 780px; }
+            #so101 table { font-size: .9rem; }
+        }
+    </style>
 </head>
 
 <body>
@@ -30,10 +77,7 @@
                 <div class="nav-tagline">
                     Robotics • Control • VLA
                 </div>
-                <div class="about-header">
-                <h1 class="section-title">About me</h1>
-                
-            </div>
+
             </div>
         </a>
     </div>
@@ -54,75 +98,77 @@
 </div>
 
 
-<!-- Demo videos section -->
-<div class="video-section max-width-1 m-auto">
-    <div class="video-grid robot-demos">
-
-        <!-- Video 1 -->
-        <video autoplay controls loop muted playsinline>
+<main>
+<figure id="so101-gallery" class="video-section max-width-1 m-auto">
+    <div class="clips">
+        <video aria-label="SO-101 red cube trial" autoplay controls loop muted playsinline>
             <source src="img/demo_pick_red.mp4" type="video/mp4">
-            Your browser does not support the video tag.
+            <a href="img/demo_pick_red.mp4">SO-101 red cube trial</a>
         </video>
-
-        <!-- Video 2 -->
-        <video autoplay controls loop muted playsinline>
+        <video aria-label="SO-101 green cube trial" autoplay controls loop muted playsinline>
             <source src="img/demo_pick_green.mp4" type="video/mp4">
-            Your browser does not support the video tag.
+            <a href="img/demo_pick_green.mp4">SO-101 green cube trial</a>
         </video>
-
-        <!-- Video 3 -->
-        <video autoplay controls loop muted playsinline>
+        <video aria-label="SO-101 single red cube trial" autoplay controls loop muted playsinline>
             <source src="img/demo_only_red.mp4" type="video/mp4">
-            Your browser does not support the video tag.
+            <a href="img/demo_only_red.mp4">SO-101 single red cube trial</a>
         </video>
-
-
-
+        <video class="simulation" aria-label="MuJoCo assisted trial with SmolVLA and residual SAC v3" autoplay controls loop muted playsinline>
+            <source src="img/handoff_hybrid.mp4" type="video/mp4">
+            <a href="img/handoff_hybrid.mp4">MuJoCo assisted trial with SmolVLA and residual SAC v3</a>
+        </video>
+        <video class="simulation" aria-label="MuJoCo assisted trial with SmolVLA alone" autoplay controls loop muted playsinline>
+            <source src="img/handoff_smol.mp4" type="video/mp4">
+            <a href="img/handoff_smol.mp4">MuJoCo assisted trial with SmolVLA alone</a>
+        </video>
     </div>
-</div>
+    
 
-<!-- Project description -->
-<div class="m-auto blog-post-content max-width-2 m-auto my-2">
-
-    <h1 class="font1">
-        Imitation Initialized Reinforcement Learning for Real World Robot Manipulation
-    </h1>
-
+<article id="so101" class="blog-post-content max-width-2 m-auto my-2 font1">
+    <h1 class="font1">Teaching the SO-101 to Pick and Place with SmolVLA and Residual SAC</h1>
     <div class="blogpost-meta">
         <div class="author-info">
-            <div><span style="text-decoration: underline;">Aayush Dulal</div>
-            <div><span style="text-decoration: underline;">Learning Based Robotics • Real Hardware Deployment</div>
+            <div>Aayush Dulal</div>
             <div class="about-icons">
-                    <a href="https://github.com/aayushdD/so101_Imitation_learning/tree/master" target="_blank"><i class="fab fa-github"></i></a>
-                    <b>Code</b>
-                </div>
+                <a href="https://github.com/aayushdD/so101_Imitation_learning/tree/master" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github" aria-hidden="true"></i>  Code
+                </a>
+            </div>
         </div>
     </div>
 
-    <p class="font1">
-        This project presents a practical learning based manipulation pipeline implemented on the SO 101 robotic arm using a hybrid imitation learning and reinforcement learning approach. The system enables language conditioned pick and place behavior on real hardware under limited data and noisy actuation.
-    </p>
+    <p>We fine-tuned Hugging Face’s SmolVLA vision-language-action model on <strong>90 teleoperated demonstrations</strong> of the SO-101 robotic arm. Given an instruction such as “Pick up the red cube and place it in the bin,” the model used wrist-camera images and joint positions to predict commands for the arm and gripper.</p>
+    <p>On the physical arm, SmolVLA completed <strong>7 of 10 attempts</strong>. With only a wrist camera, every movement changed the view of the cube and bin. We observed jitter during the approach and inconsistent grasps. Could a second policy learn small corrections while preserving the motion SmolVLA had already learned?</p>
 
-    <p class="font1">
-        A compact Vision Language Action model is first trained via imitation learning from real world demonstrations to provide safe, task relevant behavior. This policy is then used to initialize reinforcement learning, allowing the robot to improve robustness and task success through interaction.
-    </p>
+    <h2>Learning corrections with Soft Actor-Critic</h2>
+    <p>We froze SmolVLA and trained a separate policy with Soft Actor-Critic (SAC). At each control step, SmolVLA proposed six motor commands. The SAC policy supplied a bounded correction for each one. This let the agent adjust details such as wrist alignment and gripper closure while following the demonstrated motion.</p>
+    <p class="control-law"><strong>Motor command</strong> = SmolVLA prediction + SAC correction</p>
+    <p>The final SAC policy used 44 inputs, including joint positions and velocities, the proposed commands, finger contact, the cube’s position relative to the gripper, and progress through the task. MuJoCo provided object and contact information that the physical arm would need to sense or estimate before deployment.</p>
+<h2>Reconstructing the SO-101 in MuJoCo</h2>
+    <p>We built the simulation from the SO-101’s robot description (URDF), 3D meshes, and motor calibration. Before training SAC, we replayed recorded motor commands to check whether the simulated robot could reproduce a real pickup. This let us investigate the joint mapping, table height, and finger contacts independently of the learned controller.</p>
+    
 
-    <p class="font1">
-        By constraining reinforcement learning exploration around expert like actions, the system avoids unsafe behavior while learning recovery strategies, correcting for hardware imperfections, and adapting to perception noise. The final policy demonstrates improved grasp stability and reliable execution on low cost robotic hardware. The imitation learning is done by fine tuning the huggingface's SMOLVLA model. This is done by recording 90 episodes to imitate. The SMOLVLA is intended to run with a top down camera and the camera attached to the end-effector. In this version, only the end-effector attached camera is used because of which the input state of the robot changes with every frame and there is no stable top-down camera for the robot to rely on. Therefore, the motion shows jitters and has success rate of only seven out of ten attempts. 
-    </p>
+    <h2>Training the release</h2>
+    <p>Early training exposed a flaw in our reward design. The arm could earn more by hovering near the cube than by lifting it. We changed the approach reward so the agent earned credit only when it moved closer than its previous best. We also rewarded sustained lifts, transport, and placement, and penalized premature drops and abrupt corrections.</p>
+    <p>Failed grasps left the agent few chances to practice placing the cube. We introduced a <strong>reverse curriculum</strong> by replaying successful demonstrations in MuJoCo until the cube was above the bin. The policy then took over for the release. We moved the handoff progressively earlier, first to transport, then to lifting, and finally to the approach. Only actions after the handoff earned training rewards.</p>
+    <p>Across 196 training episodes, we used 64 demonstration-assisted starts, 96 full attempts with cached SmolVLA predictions, and 36 full attempts with live wrist-camera feedback. In the live phase, SmolVLA could respond to the new view produced by each correction.</p>
 
-    <div class="article-footer">
-        <p>
-            <strong>Key Skills Demonstrated</strong>:
-            Reinforcement Learning,
-            Imitation Learning,
-            Robot Manipulation,
-            Vision Language Action Models,
-            Real World Deployment
-        </p>
-    </div>
-
-</div>
+    <h2>Where the corrections helped</h2>
+    <p>We disabled SAC exploration and compared both controllers from the same eight assisted starting conditions. The clearest improvement came after the cube was already in the gripper.</p>
+    <table>
+        <caption>Successful placements in assisted MuJoCo trials</caption>
+        <thead><tr><th scope="col">Starting condition</th><th scope="col">SmolVLA</th><th scope="col">SmolVLA + SAC v3</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Cube above the bin</th><td>1/4</td><td>3/4</td></tr>
+            <tr><th scope="row">Cube already lifted</th><td>1/4</td><td>3/4</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>2/8 (25%)</td><td>6/8 (75%)</td></tr></tfoot>
+    </table>
+    <p>Starting from the initial arm pose was harder. During live training, the hybrid controller reached the cube in 33 of 36 attempts, established a stable pinch in 15, sustained a lift in 7, and placed the cube in 3. 
+    However, the resulting hybrid policy was tested and we managed to get three working experiments as shown in the videos above.</p>
+    
+</article>
+</main>
 
 <div class="max-width-1 m-auto">
     <hr>

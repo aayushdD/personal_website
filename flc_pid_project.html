@@ -70,35 +70,29 @@
 </div>
 
 <p class="font1">
-    This work presents a detailed comparison between classical Proportional–Integral–Derivative (PID) control and Fuzzy Logic Control (FLC) for trajectory tracking of a three degree of freedom articulated robotic manipulator. The study is motivated by the limitations of PID controllers when applied to nonlinear robotic systems operating under uncertainty, noise, and varying dynamic conditions, despite their widespread industrial use and ease of implementation.
+   We compared PID and Fuzzy Logic Control (FLC) for trajectory tracking of a three-degree-of-freedom robotic manipulator.
+   The fuzzy controller incorporated joint position error, velocity, and acceleration as inputs to compute joint torques.
+</p>
+<p class="font1">
+  The manipulator was designed in SolidWorks, imported into MATLAB Simscape Multibody, and converted to URDF for simulation using ROS 2 Control. 
+  Both controllers were evaluated across multiple trajectories under nominal conditions and with Gaussian sensor noise.
+</p>
+<p class="font1">
+  The fuzzy controller achieved lower tracking errors and smoother control action, particularly during aggressive trajectories and noisy sensor measurements. 
+  Performance was evaluated using Root Mean Square Error (RMSE) and Relative Standard Deviation (RSD).
 </p>
 
-<p class="font1">
-    The robotic manipulator is modeled as a rigid body system using an Euler–Lagrange formulation, capturing nonlinear inertial coupling, Coriolis and centrifugal effects, and gravitational terms. These nonlinear dynamics motivate the exploration of control strategies that do not rely on precise mathematical models or exact parameter identification. Each joint of the manipulator is controlled independently to allow direct performance comparison between the two controllers.
-    The PID controller is designed and tuned using MATLAB autotuning tools to ensure optimal baseline performance. The controller uses joint position error as feedback and applies proportional, integral, and derivative actions to generate joint torque commands. While effective under nominal conditions, the PID controller shows sensitivity to nonlinearities, aggressive trajectories, and sensor noise, leading to oscillations and degraded tracking performance in challenging scenarios.
-</p>
 
-<p class="font1">
-    In contrast, the Fuzzy Logic Controller is implemented using a rule based inference system that incorporates human intuition into the control design. The FLC uses three input variables for each joint: joint position error, joint velocity, and joint acceleration. The inclusion of joint acceleration as an additional linguistic variable allows the controller to anticipate dynamic changes rather than reacting solely to error magnitude. Each input is described using carefully designed membership functions, and a comprehensive rule base maps these inputs to joint torque outputs.
-    Triangular and trapezoidal membership functions are employed to ensure smooth transitions between control regimes and to handle actuator saturation effects. The fuzzy inference process enables adaptive control behavior across a wide operating range without requiring explicit knowledge of the system dynamics. The computational complexity of the controller remains low despite the additional acceleration input, making it suitable for real time implementation.
-    Simulation and validation are carried out in both MATLAB Simulink and ROS. In MATLAB, the robotic system is modeled using Simscape Multibody, where the manipulator geometry and mass properties are imported directly from a SolidWorks CAD model. To further validate controller performance in a robotics oriented environment, the same SolidWorks model is converted into a URDF representation and simulated within ROS. This enables realistic joint level simulation, visualization, and future extensibility toward hardware deployment.
-</p>
 
-<p class="font1">
-    Multiple joint space trajectories are tested, including non conventional and dynamically demanding paths. To evaluate robustness, Gaussian noise is injected into the joint position sensor of the terminal joint, which is most susceptible to disturbances due to kinematic coupling. Performance is evaluated using Root Mean Square error to quantify tracking accuracy and Relative Standard Deviation to measure consistency under noise.
-    Across all trajectories and simulation environments, the Fuzzy Logic Controller consistently outperforms the PID controller. The FLC exhibits reduced tracking error, smoother control action, and significantly improved robustness to sensor noise and dynamic disturbances. The PID controller, while adequate for simple motions, struggles under aggressive trajectories and noisy measurements. The results demonstrate that FLC provides a more flexible and resilient control strategy for nonlinear robotic manipulators.
-    This study highlights the advantages of fuzzy logic based control in robotics applications where precise modeling is difficult or where robustness is critical. By combining CAD driven modeling, MATLAB based simulation, and ROS based validation using URDF models, the work demonstrates a complete control development pipeline suitable for both research and real world robotic systems.
-</p>
 
 <div class="article-footer">
     <p>
-        <strong>Key Skills Demonstrated</strong>:
+        <strong>Keywords</strong>:
         PID Control,
         Fuzzy Logic Control,
-        Nonlinear Robotics,
         MATLAB Simulink,
         SolidWorks to URDF Conversion,
-        ROS Simulation,
+        ROS2 control,
         Trajectory Tracking
     </p>
 </div>
